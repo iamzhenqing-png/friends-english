@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 数据管道的缓存/原始数据 (体积大, 不入库)
+scripts/raw/
+scripts/cache/
+scripts/out/
+
+# 旧数据备份 (本地产物)
+data.backup/
+
+# 日志 / 临时
+*.log
+.tmp/
+
+# CodeBuddy IDE 本地配置 (不入库)
+.codebuddy/settings.local.json

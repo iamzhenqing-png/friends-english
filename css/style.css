@@ -1,0 +1,578 @@
+/* ============== 老友记英语学习 — 复古纯色块风格 ============== */
+:root {
+  --orange: #E87722;        /* 主色：复古橙 */
+  --orange-dark: #C65F12;
+  --ink: #1C1C1C;           /* 炭黑：文字 + 背景 */
+  --ink-2: #2C2C2C;
+  --cream: #EDE6D6;         /* 米白：卡片底 */
+  --cream-2: #DDD3BF;
+  --muted: #8A8275;         /* 暗灰（辅助）*/
+  --radius: 0px;            /* 无圆角（硬边） */
+  --radius-sm: 0px;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: "Helvetica Neue", "Helvetica", "Arial", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--ink);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input { font-family: inherit; }
+
+/* ============== 顶部 Hero：大橙色块 ============== */
+.hero {
+  background: var(--orange);
+  color: var(--ink);
+  padding: 56px 24px 72px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before { display: none; }
+
+.hero-inner { position: relative; max-width: 1180px; margin: 0 auto; }
+
+.hero h1 {
+  font-size: 72px;
+  margin: 0 0 4px;
+  letter-spacing: -2px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+}
+.hero h1 .dot {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+  margin: 0 4px;
+  vertical-align: middle;
+  box-shadow: none;
+}
+.hero .subtitle {
+  font-size: 15px;
+  opacity: 1;
+  margin: 0 0 32px;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--ink);
+  max-width: 560px;
+}
+
+/* 搜索框：纯色硬边 */
+.search-wrap {
+  max-width: 640px;
+  margin: 0;
+  position: relative;
+}
+.search-box {
+  width: 100%;
+  padding: 18px 54px 18px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 0;
+  border: none;
+  outline: none;
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: none;
+  transition: none;
+}
+.search-box::placeholder { color: var(--muted); }
+.search-box:focus { background: #000; }
+.search-icon {
+  position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+  color: var(--cream);
+  pointer-events: none;
+  font-size: 18px;
+}
+
+/* Hero 统计：横排数字 */
+.hero-stats {
+  display: flex; gap: 48px;
+  margin-top: 28px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  flex-wrap: wrap;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.hero-stats b {
+  font-size: 36px;
+  color: var(--ink);
+  display: block;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+/* ============== 主区域 ============== */
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+  background: var(--ink);
+  position: relative;
+  z-index: 2;
+}
+
+/* Tab：方块按钮 */
+.tabs {
+  display: flex;
+  gap: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  max-width: none;
+  margin: 0 0 24px;
+}
+.tab {
+  flex: 0 0 auto;
+  padding: 16px 32px;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--cream);
+  background: var(--ink-2);
+  transition: none;
+  white-space: nowrap;
+  letter-spacing: .5px;
+}
+.tab.active {
+  background: var(--orange);
+  color: var(--ink);
+  box-shadow: none;
+}
+.tab:not(.active):hover { background: #3a3a3a; color: var(--cream); }
+
+/* ============== 筛选：四组分行 ============== */
+.filter-groups {
+  background: var(--cream);
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  margin-bottom: 28px;
+}
+.filter-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  border-bottom: none;
+  background: var(--cream);
+}
+.filter-row + .filter-row { border-top: 4px solid var(--ink); }
+
+.filter-label {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--cream);
+  padding: 14px 20px;
+  background: var(--ink);
+  border-radius: 0;
+  min-width: 90px;
+  text-align: left;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+}
+.filter-row .filter-bar {
+  flex: 1;
+  margin: 0;
+  justify-content: flex-start;
+  padding: 10px 14px;
+  gap: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--cream);
+}
+
+/* chip：硬边方块 */
+.chip {
+  padding: 7px 14px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: none;
+  letter-spacing: 0;
+}
+.chip:hover { background: var(--cream-2); color: var(--ink); }
+.chip.active {
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+}
+
+/* 难度 chip 颜色（保留语义） */
+.chip[data-value="basic"].active { background: var(--ink); color: var(--cream); }
+.chip[data-value="mid"].active   { background: var(--orange); color: var(--ink); }
+.chip[data-value="adv"].active   { background: #8B2E1F; color: var(--cream); }
+
+/* 角色 chip 颜色（selected 态保留人物色） */
+.chip[data-value="Ross"].active     { background: #3B5D7A; color: var(--cream); }
+.chip[data-value="Rachel"].active   { background: #9E3A63; color: var(--cream); }
+.chip[data-value="Monica"].active   { background: #8B2E1F; color: var(--cream); }
+.chip[data-value="Chandler"].active { background: var(--orange); color: var(--ink); }
+.chip[data-value="Joey"].active     { background: #4A6B3A; color: var(--cream); }
+.chip[data-value="Phoebe"].active   { background: #6B4E7B; color: var(--cream); }
+
+/* 结果统计 */
+.result-info {
+  text-align: left;
+  color: var(--cream);
+  font-size: 12px;
+  margin-bottom: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.result-info b { color: var(--orange); font-weight: 900; }
+
+/* ============== 词汇网格 ============== */
+.words-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+.word-card {
+  background: var(--cream);
+  border-radius: 0;
+  padding: 20px 22px;
+  box-shadow: none;
+  transition: none;
+  cursor: pointer;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+.word-card::before { display: none; }
+.word-card:hover {
+  transform: none;
+  box-shadow: none;
+  background: #fff;
+}
+
+.word-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.word-title {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: -.5px;
+  line-height: 1.1;
+}
+.word-freq {
+  background: var(--ink);
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 0;
+  white-space: nowrap;
+  letter-spacing: .5px;
+}
+.word-phonetic {
+  color: var(--muted);
+  font-size: 13px;
+  font-style: normal;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.word-pos {
+  display: inline-block;
+  background: transparent;
+  color: var(--orange-dark);
+  font-size: 11px;
+  padding: 0;
+  border-radius: 0;
+  margin-right: 8px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.word-meaning {
+  color: var(--ink);
+  font-size: 15px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.word-example {
+  background: var(--ink);
+  border-left: none;
+  padding: 12px 14px;
+  border-radius: 0;
+  font-size: 13px;
+  margin-top: 12px;
+  color: var(--cream);
+}
+.word-example-en {
+  color: var(--cream);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.word-example-zh {
+  color: var(--muted);
+  font-size: 12px;
+}
+.word-example-meta {
+  font-size: 10px;
+  color: var(--orange);
+  margin-top: 6px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* 播放按钮：方形 */
+.play-btn {
+  background: var(--ink);
+  color: var(--orange);
+  width: 30px; height: 30px;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: none;
+  font-size: 11px;
+  flex-shrink: 0;
+  font-weight: 900;
+}
+.play-btn:hover { background: var(--orange); color: var(--ink); transform: none; }
+.play-btn.playing { background: var(--orange); color: var(--ink); animation: none; }
+.word-example .play-btn { background: var(--orange); color: var(--ink); }
+.word-example .play-btn:hover { background: var(--cream); color: var(--ink); }
+
+/* ============== 对话列表 ============== */
+.dialogues-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dialogue-card {
+  background: var(--cream);
+  border-radius: 0;
+  padding: 22px 26px;
+  box-shadow: none;
+  transition: none;
+  border-left: none;
+}
+.dialogue-card:hover {
+  transform: none;
+  box-shadow: none;
+  background: #fff;
+}
+.dialogue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: none;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.dialogue-title {
+  font-weight: 900;
+  color: var(--ink);
+  font-size: 17px;
+  letter-spacing: -.3px;
+}
+.dialogue-meta {
+  display: flex; gap: 8px; align-items: center;
+  font-size: 12px;
+  color: var(--ink);
+}
+.dialogue-meta .play-btn {
+  width: auto;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+.episode-badge {
+  background: var(--ink);
+  color: var(--orange);
+  padding: 3px 10px;
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-right: 6px;
+}
+.dialogue-summary {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 14px;
+  font-style: normal;
+  font-weight: 600;
+}
+.line {
+  display: flex;
+  gap: 14px;
+  padding: 10px 0;
+  border-radius: 0;
+  transition: none;
+  margin-bottom: 0;
+  align-items: flex-start;
+}
+.line + .line { border-top: 1px solid var(--cream-2); }
+.line:hover { background: transparent; }
+.line-character {
+  font-weight: 900;
+  font-size: 13px;
+  min-width: 80px;
+  padding-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.line-content { flex: 1; }
+.line-en {
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 3px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.line-zh {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* 可交互单词：干净的下划虚线→改为下波浪/无 */
+.hover-word {
+  position: relative;
+  cursor: help;
+  border-bottom: none;
+  transition: none;
+  padding: 0 1px;
+  border-radius: 0;
+}
+.hover-word:hover {
+  background: var(--orange);
+  color: var(--ink);
+  border-bottom-color: transparent;
+}
+
+/* 角色颜色 */
+.char-Ross     { color: #3B5D7A; }
+.char-Rachel   { color: #9E3A63; }
+.char-Monica   { color: #8B2E1F; }
+.char-Chandler { color: #C65F12; }
+.char-Joey     { color: #4A6B3A; }
+.char-Phoebe   { color: #6B4E7B; }
+
+/* ============== 难度徽章 & 元信息标签 ============== */
+.level-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 0;
+  letter-spacing: 1px;
+  margin-right: 8px;
+  color: var(--cream);
+  vertical-align: middle;
+}
+.level-basic { background: var(--ink);    color: var(--cream); }
+.level-mid   { background: var(--orange); color: var(--ink); }
+.level-adv   { background: #8B2E1F;       color: var(--cream); }
+
+.meta-tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 0;
+  margin: 3px 4px 0 0;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+.situation-tag { color: var(--ink);    background: var(--cream-2); }
+.character-tag { color: var(--cream);  background: var(--ink); }
+.style-tag     { color: var(--ink);    background: var(--orange); }
+
+/* ============== 悬浮气泡 ============== */
+#tooltip {
+  position: fixed;
+  z-index: 9999;
+  min-width: 200px;
+  max-width: 280px;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 14px 16px;
+  border-radius: 0;
+  box-shadow: none;
+  border: 2px solid var(--orange);
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .12s, transform .12s;
+  pointer-events: none;
+}
+#tooltip.show { opacity: 1; transform: translateY(0); }
+#tooltip::before { display: none; }
+.tt-word { font-size: 18px; font-weight: 900; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; color: var(--orange); letter-spacing: -.3px; }
+.tt-phon { color: var(--cream-2); font-size: 12px; font-style: normal; margin-bottom: 6px; font-weight: 600; }
+.tt-pos  { display: inline-block; background: var(--orange); color: var(--ink); font-size: 10px; padding: 2px 6px; border-radius: 0; margin-right: 8px; font-weight: 900; letter-spacing: .5px; text-transform: uppercase; }
+.tt-meaning { color: var(--cream); line-height: 1.5; font-weight: 500; }
+.tt-hint { color: var(--muted); font-size: 11px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--ink-2); }
+
+/* 空状态 */
+.empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--cream);
+  background: var(--ink-2);
+}
+.empty-icon { font-size: 56px; margin-bottom: 16px; opacity: 1; }
+.empty-title { font-size: 20px; color: var(--cream); margin-bottom: 6px; font-weight: 900; letter-spacing: -.3px; }
+.empty-hint  { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+/* 页脚 */
+footer {
+  text-align: center;
+  padding: 32px 20px;
+  color: var(--cream-2);
+  font-size: 12px;
+  border-top: none;
+  background: var(--ink);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+footer b { color: var(--orange); font-weight: 900; }
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .hero { padding: 40px 20px 50px; }
+  .hero h1 { font-size: 48px; letter-spacing: -1px; }
+  .hero .subtitle { font-size: 13px; margin-bottom: 24px; }
+  .hero-stats { gap: 24px; }
+  .hero-stats b { font-size: 28px; }
+  main { padding: 20px 16px 40px; }
+  .words-grid { grid-template-columns: 1fr; }
+  .dialogue-card { padding: 18px; }
+  .line-character { min-width: 66px; font-size: 12px; }
+  .tab { padding: 12px 20px; font-size: 13px; }
+
+  .filter-row { flex-direction: column; gap: 0; }
+  .filter-row + .filter-row { border-top: 4px solid var(--ink); }
+  .filter-label { width: 100%; min-width: 0; padding: 10px 16px; font-size: 11px; }
+  .filter-row .filter-bar { padding: 10px 12px; }
+}

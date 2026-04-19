@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friends English · 老友记英语学习</title>
+  <meta name="description" content="通过《老友记》学英语 — 高频词汇、经典对话、语音朗读、单词悬浮释义。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+</head>
+<body>
+
+  <!-- ============== Hero ============== -->
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>FRIENDS<span class="dot"></span>ENGLISH</h1>
+      <p class="subtitle">通过《老友记》学地道美式英语 — 500+ 高频词汇 · 60+ 经典台词 · 原声朗读</p>
+
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="search"
+          class="search-box"
+          placeholder="搜索 pivot / 分手 / how you doin'"
+          autocomplete="off"
+        >
+        <span class="search-icon">→</span>
+      </div>
+
+      <div class="hero-stats">
+        <div><b id="stat-words">0</b>高频词汇</div>
+        <div><b id="stat-dialogues">0</b>经典对话</div>
+        <div><b id="stat-episodes">0</b>精选剧集</div>
+        <div><b>10</b>季全覆盖</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============== 主内容 ============== -->
+  <main>
+
+    <!-- Tab -->
+    <div class="tabs">
+      <button class="tab active" data-tab="words">📚 高频词汇</button>
+      <button class="tab"        data-tab="dialogues">💬 经典对话</button>
+    </div>
+
+    <!-- 四组筛选 -->
+    <div class="filter-groups">
+      <div class="filter-row">
+        <span class="filter-label">难度</span>
+        <div class="filter-bar" id="filter-level"></div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">情境</span>
+        <div class="filter-bar" id="filter-situation"></div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">角色</span>
+        <div class="filter-bar" id="filter-character"></div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">风格</span>
+        <div class="filter-bar" id="filter-style"></div>
+      </div>
+    </div>
+
+    <!-- 结果信息 -->
+    <div class="result-info" id="result-info"></div>
+
+    <!-- 列表容器 -->
+    <div id="content"></div>
+
+  </main>
+
+  <!-- Tooltip 浮窗 -->
+  <div id="tooltip"></div>
+
+  <!-- 页脚 -->
+  <footer>
+    💜 <b>Friends English</b> · 非官方学习工具 · 语音来自浏览器内置 TTS
+    <br>
+    <span style="opacity:.6;">"I'll be there for you" — The Rembrandts</span>
+  </footer>
+
+  <!-- 数据 + 脚本 -->
+  <script src="data/words.js"></script>
+  <script src="data/dialogues.js"></script>
+  <script src="data/dict.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
